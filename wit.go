@@ -86,6 +86,11 @@ func MintWIT(
 
 	signerOpts := &jose.SignerOptions{}
 	signerOpts.WithType(witJWTType)
+	kid, err := generateJTI()
+	if err != nil {
+		return nil, fmt.Errorf("generating KID: %w", err)
+	}
+	signerOpts.WithHeader("kid", kid)
 	signer, err := jose.NewSigner(jose.SigningKey{
 		Key:       issuer,
 		Algorithm: jose.ES256,
